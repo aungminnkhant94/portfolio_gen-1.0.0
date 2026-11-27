@@ -1,13 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aung Minn Khant — AI Engineer</title>
-<meta name="description" content="Aung Minn Khant — AI Engineer. M.Sc. Data Science (AI Applications) at the University of Macau. 3D medical image segmentation and GPU cluster infrastructure.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aung Minn Khant (Rollo) — AI/ML &amp; Systems Infrastructure Engineer</title>
+<meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) at the University of Macau. Multi-GPU Linux infrastructure, fail-closed observability (gpu-ledger), 3D medical segmentation, and Python/Docker agent pipelines." />
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z2RDX8663"></script>
 <script>
@@ -18,417 +15,366 @@
 </script>
 <style>
   :root {
-    --ink: #1a1a1a;
-    --ink-70: rgba(26, 26, 26, 0.72);
-    --ink-50: rgba(26, 26, 26, 0.5);
-    --line: rgba(26, 26, 26, 0.12);
-    --accent: #4f6b3a;
-    --accent-soft: #f2f5ec;
-    --bg: #ffffff;
-    --bg-alt: #f7f7f4;
-    --mono: "JetBrains Mono", ui-monospace, monospace;
-    --sans: "Inter", -apple-system, "Segoe UI", sans-serif;
+    --bg: #090d16; --surface: #0f1624; --surface-2: #141d2f; --border: #1f2b42;
+    --text: #e6edf7; --muted: #8ea0bc; --accent: #38bdf8;
+    --green: #10b981; --amber: #f59e0b; --red: #f43f5e; --blue: #3b82f6;
   }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
   }
-
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
-  a { color: inherit; }
-
-  /* ---------- nav ---------- */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
   nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
   }
-  .nav-inner {
-    max-width: 960px; margin: 0 auto;
-    padding: 0 clamp(20px, 5vw, 40px);
-    height: 60px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  .brand { font-weight: 700; letter-spacing: -0.02em; font-size: 16px; }
+  .brand span { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.nav-cv {
+    color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
+    padding: 4px 10px; border-radius: 6px; font-weight: 600;
   }
-  .nav-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
-  .nav-links a {
-    text-decoration: none;
-    font-size: 13.5px; font-weight: 500;
-    color: var(--ink-70);
-    padding: 6px 12px;
-    border-radius: 6px;
-    transition: background 0.2s, color 0.2s;
-  }
-  .nav-links a:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-links a.nav-cv:hover { background: rgba(56,189,248,0.12); }
 
-  /* ---------- hero ---------- */
-  .hero {
-    padding-top: clamp(56px, 10vh, 96px);
-    padding-bottom: clamp(48px, 8vh, 80px);
-    border-bottom: 1px solid var(--line);
+  .hero { margin-bottom: 28px; }
+  .eyebrow {
+    display: inline-block; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
+    color: var(--accent); background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
   }
-  .hero-tag {
-    display: inline-block;
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--accent); background: var(--accent-soft);
-    padding: 6px 14px; border-radius: 999px;
-    margin-bottom: 22px;
-  }
-  .hero h1 { font-size: clamp(34px, 5.5vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
-  .hero .role-line { margin-top: 14px; font-size: clamp(18px, 2.4vw, 22px); font-weight: 500; color: var(--ink-70); }
-  .hero .summary { margin-top: 18px; max-width: 62ch; color: var(--ink-70); font-size: 16.5px; }
-  .hero-cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 34px); line-height: 1.2; letter-spacing: -0.025em; }
+  .sub { margin: 0 0 18px; color: var(--muted); max-width: 740px; font-size: 15px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
-    display: inline-block; text-decoration: none;
-    font-size: 14.5px; font-weight: 600;
-    padding: 11px 22px; border-radius: 8px;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--border);
+    color: var(--text); background: var(--surface); transition: border-color .15s, opacity .15s;
   }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #425831; }
-  .btn-outline { border: 1.5px solid var(--line); color: var(--ink); }
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:hover { border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #06101e; border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.92; }
 
-  .hero-facts {
-    margin-top: 40px;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  .section-hdr {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    margin: 32px 0 14px;
   }
-  .fact {
-    border: 1px solid var(--line); border-radius: 10px;
-    padding: 14px 16px;
-  }
-  .fact .k { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-50); }
-  .fact .v { margin-top: 5px; font-size: 14px; font-weight: 500; line-height: 1.45; }
-  .fact a { text-decoration: none; display: block; }
-  .fact a:hover { color: var(--accent); }
-
-  /* ---------- sections ---------- */
-  section { padding: clamp(48px, 8vh, 72px) 0; }
-  section.alt { background: var(--bg-alt); }
-
-  .sec-label {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 8px;
-  }
-  .sec-title { font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-  .sec-sub { color: var(--ink-70); max-width: 60ch; margin-bottom: 32px; }
-
-  /* ---------- about ---------- */
-  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
-  .about-text p + p { margin-top: 1em; }
-  .about-text strong { font-weight: 600; }
-  .about-card {
-    border: 1px solid var(--line); border-radius: 12px;
-    padding: 22px 24px; background: #fff;
-  }
-  .about-card h3 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-50); margin-bottom: 14px; }
-  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
-  .kv:first-of-type { border-top: none; }
-  .kv .k { color: var(--ink-50); white-space: nowrap; }
-  .kv .v { font-weight: 500; text-align: right; }
-
-  /* ---------- projects ---------- */
-  .project {
-    border: 1px solid var(--line); border-radius: 12px;
-    padding: 24px 26px; margin-bottom: 18px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .project:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-  .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .project h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
-  .project .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
-  .project p { margin-top: 10px; color: var(--ink-70); font-size: 15px; }
-  .chips { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip {
-    font-family: var(--mono); font-size: 11.5px;
-    background: var(--accent-soft); color: var(--accent);
-    padding: 3px 10px; border-radius: 999px;
-  }
-  .project .plink { margin-top: 14px; display: inline-block; font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .project .plink:hover { text-decoration: underline; }
-
-  /* ---------- experience ---------- */
-  .xp {
-    display: grid; grid-template-columns: 170px 1fr; gap: 8px 28px;
-    padding: 22px 0; border-top: 1px solid var(--line);
-  }
-  .xp:first-of-type { border-top: none; padding-top: 0; }
-  .xp-date { font-family: var(--mono); font-size: 12.5px; color: var(--ink-50); padding-top: 3px; }
-  .xp-role { font-size: 17.5px; font-weight: 650; letter-spacing: -0.01em; }
-  .xp-org { color: var(--accent); font-size: 14.5px; font-weight: 500; margin-top: 2px; }
-  .xp-note { color: var(--ink-70); font-size: 14.5px; margin-top: 8px; max-width: 64ch; }
-  .xp-note a { color: var(--accent); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line); }
-  .xp-note a:hover { border-color: var(--accent); }
-
-  /* ---------- skills ---------- */
-  .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .skill-box { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: #fff; }
-  .skill-box h3 { font-size: 13px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
-  .skill-box p { font-size: 14.5px; color: var(--ink-70); line-height: 1.8; }
-
-  /* ---------- contact ---------- */
-  .contact-box {
-    border: 1px solid var(--line); border-radius: 14px;
-    padding: clamp(28px, 5vw, 44px);
-    background: #fff; text-align: center;
-  }
-  .contact-box h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 700; letter-spacing: -0.02em; }
-  .contact-box .sub { margin: 12px auto 0; color: var(--ink-70); max-width: 52ch; }
-  .contact-box .email {
-    display: inline-block; margin-top: 22px;
-    font-size: clamp(17px, 2.6vw, 22px); font-weight: 600; color: var(--accent);
-    text-decoration: none; border-bottom: 2px solid var(--accent);
-    overflow-wrap: anywhere;
-  }
-  .contact-box .email:hover { color: #425831; border-color: #425831; }
-  .contact-links { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-
-  /* ---------- footer ---------- */
-  footer { border-top: 1px solid var(--line); padding: 22px 0 30px; }
-  .foot-inner {
-    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    font-size: 12.5px; color: var(--ink-50);
+  h2 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    margin-bottom: 16px;
   }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 760px) {
-    .hero-facts { grid-template-columns: 1fr 1fr; }
-    .about-grid { grid-template-columns: 1fr; }
-    .skill-grid { grid-template-columns: 1fr; }
-    .xp { grid-template-columns: 1fr; gap: 4px; }
-    .nav-inner { height: auto; min-height: 56px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
-    .nav-links a { padding: 5px 8px; font-size: 12.5px; }
+  /* Interactive Naive vs Ledger Toggle */
+  .toggle-bar {
+    display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 3px; gap: 4px;
   }
-  @media (max-width: 480px) {
-    .nav-name { font-size: 13px; }
+  .toggle-btn {
+    border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
   }
+  .toggle-btn.active { background: var(--surface-2); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+  .toggle-btn.active.warn-tab { color: var(--red); }
+  .toggle-btn.active.ok-tab { color: var(--green); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+  }
+  .kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .kpi-val { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .callout {
+    border-left: 3px solid var(--green); background: rgba(16,185,129,0.08);
+    padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 13px; margin-bottom: 16px;
+  }
+  .callout.danger { border-left-color: var(--red); background: rgba(244,63,94,0.08); }
+
+  .gpu-bars { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .gpu-row-hdr { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
+  .seg-bar { display: flex; height: 14px; border-radius: 6px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); }
+  .seg { height: 100%; transition: width .25s ease; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 12px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+  .proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 680px) { .proof-grid { grid-template-columns: 1fr; } }
+  .proof-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .proof-card h3 { margin: 0 0 6px; font-size: 16px; }
+  .proof-meta { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+  .proof-card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .proof-stats {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, monospace;
+  }
+  .pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--text); }
+  .pill a { color: var(--accent); text-decoration: none; }
+  .pill a:hover { text-decoration: underline; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+  code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; background: var(--bg); padding: 2px 6px; border-radius: 4px; word-break: break-word; }
+  footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="nav-inner">
-    <a class="nav-name" href="#top">Aung Minn Khant</a>
+<div class="wrap">
+  <nav>
+    <div class="brand">Aung Minn Khant <span>AI/ML &amp; Systems Infrastructure</span></div>
     <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <a href="#flagship">Flagship Proof</a>
+      <a href="#systems">Verified Work</a>
+      <a href="#evidence">Verification Discipline</a>
+      <a href="https://github.com/aungminnkhant94" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/aungminnkhant94/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="nav-cv" href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a>
     </div>
-  </div>
-</nav>
+  </nav>
 
-<header class="hero wrap" id="top">
-  <span class="hero-tag">Open to work — remote &amp; relocation</span>
-  <h1>Aung Minn Khant</h1>
-  <p class="role-line">AI Engineer · GPU Infrastructure · Full-Stack Background</p>
-  <p class="summary">
-    I train 3D medical-imaging segmentation models and run the GPU servers behind them.
-    M.Sc. Data Science (AI Applications) student at the University of Macau, working as
-    System Administrator / Research Assistant at the Biomedical Imaging Laboratory.
-  </p>
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="assets/pdf/Aung_Minn_Khant_Resume_AI_ML_Engineer.pdf">Download CV (PDF)</a>
-    <a class="btn btn-outline" href="#contact">Get in touch</a>
-  </div>
-
-  <div class="hero-facts">
-    <div class="fact">
-      <span class="k">Location</span>
-      <span class="v">Taipa, Macao SAR</span>
+  <section class="hero">
+    <div class="eyebrow">90-SECOND ENGINEERING PROOF · UNIVERSITY OF MACAU (MSc DATA SCIENCE / BSc ECE)</div>
+    <h1>I build fail-closed GPU infrastructure, data pipelines, and verification harnesses.</h1>
+    <p class="sub">
+      Part-time IT Support / System Administrator (NVIDIA A100-80GB &amp; dual RTX A6000) at UM Biomedical Imaging Lab.
+      I ship reproducible Python, Linux, and Docker systems where telemetry outages, distribution shift, and silent failures are caught by code rather than hidden behind green logs.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener">gpu-ledger on GitHub ↗</a>
+      <a class="btn" href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) ↗</a>
+      <a class="btn" href="https://github.com/aungminnkhant94/Forger" target="_blank" rel="noopener">Forger (204 Tests) ↗</a>
+      <a class="btn" href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet" target="_blank" rel="noopener">nnU-Net 3D FYP (Top-5) ↗</a>
+      <a class="btn" href="mailto:aungminnkhant94@gmail.com">aungminnkhant94@gmail.com</a>
     </div>
-    <div class="fact">
-      <span class="k">Education</span>
-      <span class="v">M.Sc. Data Science (AI), University of Macau</span>
-    </div>
-    <div class="fact">
-      <span class="k">GitHub</span>
-      <a class="v" href="https://github.com/aungminnkhant94">github.com/aungminnkhant94</a>
-    </div>
-    <div class="fact">
-      <span class="k">LinkedIn</span>
-      <a class="v" href="https://www.linkedin.com/in/aung-minn-khant-2a8403172/">aung-minn-khant</a>
-    </div>
-  </div>
-</header>
+  </section>
 
-<main>
-
-<section class="wrap" id="about">
-  <p class="sec-label">01 — About</p>
-  <h2 class="sec-title">About me</h2>
-  <p class="sec-sub">Who I am and what I work on, in two short paragraphs.</p>
-
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I'm a Data Science (AI Applications) master's student at the University of Macau, with an engineering bachelor's in <strong>Electrical and Computer Engineering</strong>. My work sits at the intersection of <strong>applied deep learning</strong> and the <strong>systems that run it</strong> — models on one side, GPUs, Docker, and Linux on the other.</p>
-      <p>Before AI, I spent three years building and teaching web development. That full-stack foundation shapes how I build ML systems: reproducible, documented, and deployable.</p>
-    </div>
-    <div class="about-card">
-      <h3>At a glance</h3>
-      <div class="kv"><span class="k">Current role</span><span class="v">SysAdmin / RA, UM Biomedical Imaging Lab</span></div>
-      <div class="kv"><span class="k">Focus</span><span class="v">3D medical image segmentation</span></div>
-      <div class="kv"><span class="k">Hardware</span><span class="v">NVIDIA A100 80GB, RTX A6000</span></div>
-      <div class="kv"><span class="k">Previously</span><span class="v">Freelance web developer (3 yrs)</span></div>
-      <div class="kv"><span class="k">Open to</span><span class="v">AI / MLOps / Full-stack roles</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="projects">
-  <div class="wrap">
-    <p class="sec-label">02 — Projects</p>
-    <h2 class="sec-title">Selected work</h2>
-    <p class="sec-sub">The projects that best show what I can do.</p>
-
-    <div class="project">
-      <div class="project-head">
-        <h3>3D Medical Image Segmentation Pipeline</h3>
-        <span class="tag">Deep Learning · Final-Year Project</span>
-      </div>
-      <p>Volumetric segmentation of PET/CT and SPECT/CT scans with 3D U-Net and nnU-Net v2. Trained 1,000 epochs across 5+ public and private datasets with five-fold cross-validation, each fold scored on its held-out test set. Dockerized, patch-based (128³) training workflow on a multi-GPU cluster, with Dice / HD95 / IoU tracking and failure-mode review in ITK-SNAP.</p>
-      <div class="chips">
-        <span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">nnU-Net v2</span><span class="chip">MONAI</span><span class="chip">Docker</span><span class="chip">CUDA</span>
-      </div>
-      <a class="plink" href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet">View code on GitHub ↗</a>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <h3>GPU Cluster Operations, Biomedical Imaging Lab</h3>
-        <span class="tag">Infrastructure · Ongoing</span>
-      </div>
-      <p>Administering the production GPU servers (NVIDIA A100 80GB, RTX A6000) that the lab's researchers train on — concurrent multi-user scheduling, utilization monitoring, container registry, and port-mapping documentation that keeps onboarding quick and training jobs uninterrupted.</p>
-      <div class="chips">
-        <span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">nvidia-smi</span><span class="chip">Networking</span><span class="chip">VMware</span>
-      </div>
-      <a class="plink" href="https://www.linkedin.com/in/aung-minn-khant-2a8403172/">Details on LinkedIn ↗</a>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <h3>Shal Yaung Digital — Brand Website</h3>
-        <span class="tag">Client Work · 2022</span>
-      </div>
-      <p>Designed and built the marketing site for a digital agency — from brand direction to deployed site in one month.</p>
-      <div class="chips">
-        <span class="chip">Vue</span><span class="chip">JavaScript</span><span class="chip">Netlify</span>
-      </div>
-      <a class="plink" href="https://github.com/aungminnkhant94/ShalYaungWebsiteSass">View code on GitHub ↗</a>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <h3>New Icon — Custom Tailor Redesign</h3>
-        <span class="tag">Client Work · 2023</span>
-      </div>
-      <p>A tailor shop needed a full redesign; delivered a new site from concept to production.</p>
-      <div class="chips">
-        <span class="chip">Vue</span><span class="chip">JavaScript</span>
-      </div>
-      <a class="plink" href="https://github.com/aungminnkhant94/NewIconWebsite">View code on GitHub ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="experience">
-  <p class="sec-label">03 — Experience</p>
-  <h2 class="sec-title">Work experience</h2>
-  <p class="sec-sub">Six years across research infrastructure, freelance development, and teaching.</p>
-
-  <div class="xp">
-    <span class="xp-date">Sep 2024 — Present</span>
-    <div>
-      <div class="xp-role">System Administrator / Research Assistant</div>
-      <div class="xp-org">Biomedical Imaging Laboratory, University of Macau</div>
-      <p class="xp-note">Production GPU infrastructure for ML research, lab websites, and day-to-day IT support for the research team.</p>
+  <!-- FLAGSHIP INTERACTIVE PROOF -->
+  <div class="section-hdr" id="flagship">
+    <h2>Flagship System: gpu-ledger (Sanitized Open-Source Release of Lab GPU Monitor)</h2>
+    <div class="toggle-bar" role="tablist" aria-label="Telemetry view mode">
+      <button class="toggle-btn active ok-tab" id="btn-ledger" onclick="setMode('ledger')">gpu-ledger (Fail-Closed 4-State)</button>
+      <button class="toggle-btn" id="btn-naive" onclick="setMode('naive')">Naive Util-Only Monitor</button>
     </div>
   </div>
 
-  <div class="xp">
-    <span class="xp-date">2019 — 2022</span>
-    <div>
-      <div class="xp-role">Freelance Web Developer</div>
-      <div class="xp-org">ShalYaung Digital</div>
-      <p class="xp-note">5+ production websites for SMEs; full project lifecycle from requirements to deployment, with page-load times improved by 40%.</p>
+  <div class="card">
+    <div id="mode-callout" class="callout">
+      <strong>Fail-closed 4-state accounting:</strong> Maps compute PIDs to Docker containers via <code>/proc/&lt;pid&gt;/cgroup</code> (zero Docker socket, zero open ports, stdlib-only), isolates <code>nvidia-smi</code> errors as <code>-1</code> instead of <code>0</code>, and separates zombie VRAM parking from truly free capacity.
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lbl">Reported Free Capacity</div>
+        <div class="kpi-val" id="kpi-free" style="color:var(--green)">48.9%</div>
+        <div class="kpi-note" id="kpi-free-note">481.8 / 985.5 observed GPU-h</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Idle-Parked Waste Detected</div>
+        <div class="kpi-val" id="kpi-parked" style="color:var(--amber)">205.0h</div>
+        <div class="kpi-note" id="kpi-parked-note">~$221 equiv. cloud waste (14d)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Missing / Errored Polls</div>
+        <div class="kpi-val" id="kpi-missing" style="color:var(--muted)">22.5h</div>
+        <div class="kpi-note" id="kpi-missing-note">97.77% coverage (72 outage + 18 errors)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Compute Active</div>
+        <div class="kpi-val" style="color:var(--blue)">298.7h</div>
+        <div class="kpi-note">Util &ge; 5% on valid samples</div>
+      </div>
+    </div>
+
+    <div class="gpu-bars" id="gpu-bars"></div>
+
+    <div class="legend">
+      <span><span class="dot" style="background:var(--blue)"></span>Compute Active</span>
+      <span><span class="dot" style="background:var(--amber)"></span>Idle-Parked (VRAM &ge;1 GiB, Util &lt;5%)</span>
+      <span><span class="dot" style="background:var(--green)"></span>Truly Free (Observed)</span>
+      <span><span class="dot" style="background:#475569"></span>Missing / Errored Telemetry</span>
+    </div>
+
+    <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
+      Reproduce on any laptop (zero dependencies, 10/10 unit tests passing, CI green on Python 3.10–3.12):
+      <code>PYTHONPATH=src python -m gpu_ledger.cli demo --days 14 --step-minutes 5 --seed 42</code>
+      <br/><em>Provenance:</em> Generalized from production monitoring built for a shared NVIDIA A100-80GB + dual RTX A6000 research cluster; numbers above come from the deterministic synthetic 14-day benchmark in <a href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener" style="color:var(--accent)">github.com/aungminnkhant94/gpu-ledger</a> (zero private lab data or hostnames).
     </div>
   </div>
 
-  <div class="xp">
-    <span class="xp-date">2020 — 2021</span>
-    <div>
-      <div class="xp-role">Web Development Instructor</div>
-      <div class="xp-org">Lat Twae Education</div>
-      <p class="xp-note">Designed and taught a web development curriculum to 30+ students; 90% completed capstone projects. <a href="https://www.linkedin.com/in/aung-minn-khant-2a8403172/">Reference letter ↗</a></p>
-    </div>
+  <!-- VERIFIED SYSTEMS PORTFOLIO -->
+  <div class="section-hdr" id="systems">
+    <h2>Four Verified Systems (Code, Benchmarks &amp; Production Ops)</h2>
   </div>
-</section>
-
-<section class="alt" id="skills">
-  <div class="wrap">
-    <p class="sec-label">04 — Skills</p>
-    <h2 class="sec-title">Technical skills</h2>
-    <p class="sec-sub">Tools I use in production, grouped by area.</p>
-
-    <div class="skill-grid">
-      <div class="skill-box">
-        <h3>ML &amp; AI</h3>
-        <p>PyTorch · TensorFlow · nnU-Net · MONAI · scikit-learn</p>
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div>
+        <div class="proof-meta">ML INFRASTRUCTURE · PYTHON STDLIB · LINUX / SYSTEMD</div>
+        <h3>1. gpu-ledger (Multi-GPU Attribution &amp; Waste Audit)</h3>
+        <p>Zero-dependency Linux cgroup v1/v2 + <code>nvidia-smi</code> daemon paired with loopback-only DCGM/Prometheus/cAdvisor. Catches zombie containers holding 28–40 GiB VRAM at &lt;3% compute and stops failed polls from reporting fake availability.</p>
       </div>
-      <div class="skill-box">
-        <h3>DevOps &amp; Systems</h3>
-        <p>Docker · Linux · Git · CI/CD · GPU clusters (A100, RTX A6000) · VMware</p>
-      </div>
-      <div class="skill-box">
-        <h3>Languages</h3>
-        <p>Python · JavaScript · C · MATLAB · SQL</p>
-      </div>
-      <div class="skill-box">
-        <h3>Web</h3>
-        <p>React · Node.js · REST APIs · MongoDB · Vue</p>
+      <div class="proof-stats">
+        <span class="pill">10/10 tests · CI green</span>
+        <span class="pill">+21.5 pp false-free removed</span>
+        <span class="pill"><a href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener">Repo ↗</a></span>
       </div>
     </div>
-  </div>
-</section>
 
-<section class="wrap" id="contact">
-  <p class="sec-label">05 — Contact</p>
-  <h2 class="sec-title">Get in touch</h2>
-  <p class="sec-sub">The fastest way to reach me is email.</p>
+    <div class="proof-card">
+      <div>
+        <div class="proof-meta">DATA SYSTEMS &amp; EVALUATION · DISTRIBUTION SHIFT</div>
+        <h3>2. CISC7201 — Shifted-Pool Anomaly Detection</h3>
+        <p>Ranked 3/291 on Project 01 (F1 99.999925, +485 true detections, 0 added FP). On the Lotus Arena shifted 10,000-account hosted split, diagnosed 60/820 missed violations via unlabeled feature-distribution checks and block-length cuts to lift F1 from 96.20 to 100.00.</p>
+      </div>
+      <div class="proof-stats">
+        <span class="pill">Rank 3 / 291 (P1)</span>
+        <span class="pill">F1 96.20 → 100.00 (P2)</span>
+        <span class="pill">820 TP · 0 FP · 0 FN</span>
+      </div>
+    </div>
 
-  <div class="contact-box">
-    <h2>Let's build something together</h2>
-    <p class="sub">Open to AI engineering, MLOps, and full-stack roles — remote worldwide, or on-site in Macao / Hong Kong. Usually replies within a day.</p>
-    <a class="email" href="mailto:aungminnkhant94@gmail.com">aungminnkhant94@gmail.com</a>
-    <div class="contact-links">
-      <a class="btn btn-outline" href="https://github.com/aungminnkhant94">GitHub ↗</a>
-      <a class="btn btn-outline" href="https://www.linkedin.com/in/aung-minn-khant-2a8403172/">LinkedIn ↗</a>
-      <a class="btn btn-outline" href="assets/pdf/Aung_Minn_Khant_Resume_AI_ML_Engineer.pdf">Download CV ↗</a>
-      <a class="btn btn-outline" href="tel:+85363416208">+853 6341 6208</a>
+    <div class="proof-card">
+      <div>
+        <div class="proof-meta">AGENT PIPELINES · PYTHON · SQLITE · NEXT.JS</div>
+        <h3>3. Forger — Headless Agent Knowledge Pipeline</h3>
+        <p>Open-source bookmark-to-knowledge engine with zero-API-key agent mode (<code>forge add --agent</code> → structured scoring → SQLite + Next.js dashboard + Telegram lane). Clean MIT open-source extraction from a daily-running system.</p>
+      </div>
+      <div class="proof-stats">
+        <span class="pill">204/204 pytest pass</span>
+        <span class="pill">MIT OSS</span>
+        <span class="pill"><a href="https://github.com/aungminnkhant94/Forger" target="_blank" rel="noopener">Repo ↗</a></span>
+      </div>
+    </div>
+
+    <div class="proof-card">
+      <div>
+        <div class="proof-meta">3D MEDICAL IMAGING · PYTORCH · NNU-NET V2 · MONAI</div>
+        <h3>4. Whole-Body PSMA PET/CT &amp; SPECT/CT Segmentation</h3>
+        <p>Top-5 Best-Paper undergraduate FYP at UM Biomedical Imaging Lab. Containerized multi-GPU 3D U-Net / nnU-Net v2 training with 128³ patch sampling, 5-fold cross-validation, Dice/HD95/IoU tracking, and ITK-SNAP error diagnosis.</p>
+      </div>
+      <div class="proof-stats">
+        <span class="pill">Top-5 Best Paper</span>
+        <span class="pill">5-Fold CV</span>
+        <span class="pill"><a href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet" target="_blank" rel="noopener">Repo ↗</a></span>
+      </div>
     </div>
   </div>
-</section>
 
-</main>
-
-<footer>
-  <div class="wrap foot-inner">
-    <span>© 2026 Aung Minn Khant</span>
-    <span>Taipa, Macao SAR</span>
-    <span>Design &amp; code — AMK</span>
+  <!-- EVIDENCE DISCIPLINE -->
+  <div class="section-hdr" id="evidence">
+    <h2>How I Engineer Reliability (Field Rules Applied Across Projects)</h2>
   </div>
-</footer>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr><th>Failure Mode</th><th>What Naive Systems Do</th><th>What My Code Does Instead</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Transport ≠ Truth</strong></td>
+          <td>Treat HTTP 200 or exit code 0 as valid output</td>
+          <td>Verify payload structure, row counts, and SHA-256 against expectations</td>
+        </tr>
+        <tr>
+          <td><strong>Missing ≠ Zero</strong></td>
+          <td>Turn failed <code>nvidia-smi</code> polls into <code>0</code> active containers</td>
+          <td>Emit fail-closed <code>-1</code> error heartbeats and report coverage separately</td>
+        </tr>
+        <tr>
+          <td><strong>Local Score ≠ Next Pool</strong></td>
+          <td>Ship when local validation hits 100% F1</td>
+          <td>Compare unlabeled feature distributions against the target split before cutting</td>
+        </tr>
+        <tr>
+          <td><strong>Freeze Before Deciding</strong></td>
+          <td>Backfill live quotes/metrics over historical decisions</td>
+          <td>Freeze and hash decision inputs at capture time; keep audit ledgers append-only</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
+  <footer>
+    <span>Aung Minn Khant (Rollo) · University of Macau · MSc Data Science (AI Applications)</span>
+    <span>
+      <a href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> ·
+      <a href="https://github.com/aungminnkhant94" target="_blank" rel="noopener">github.com/aungminnkhant94</a> ·
+      <a href="https://www.linkedin.com/in/aungminnkhant94/" target="_blank" rel="noopener">linkedin.com/in/aungminnkhant94</a> ·
+      <a href="mailto:aungminnkhant94@gmail.com">aungminnkhant94@gmail.com</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+const GPUS = [
+  { name: "GPU 0 — NVIDIA A100-SXM4-80GB", active: 151.3, parked: 53.7, free: 123.5, missing: 7.5, p50: 39.8, p90: 18.4, waste: 101 },
+  { name: "GPU 1 — NVIDIA RTX A6000 (48GB)", active: 79.8,  parked: 127.4, free: 121.3, missing: 7.5, p50: 20.1, p90: 12.9, waste: 101 },
+  { name: "GPU 2 — NVIDIA RTX A6000 (48GB)", active: 67.6,  parked: 23.9,  free: 237.0, missing: 7.5, p50: 47.7, p90: 29.1, waste: 19  },
+];
+
+function setMode(mode) {
+  const isLedger = mode === "ledger";
+  document.getElementById("btn-ledger").className = "toggle-btn" + (isLedger ? " active ok-tab" : "");
+  document.getElementById("btn-naive").className = "toggle-btn" + (!isLedger ? " active warn-tab" : "");
+
+  const callout = document.getElementById("mode-callout");
+  if (isLedger) {
+    callout.className = "callout";
+    callout.innerHTML = "<strong>Fail-closed 4-state accounting:</strong> Maps compute PIDs to Docker containers via <code>/proc/&lt;pid&gt;/cgroup</code> (zero Docker socket, zero open ports, stdlib-only), isolates <code>nvidia-smi</code> errors as <code>-1</code> instead of <code>0</code>, and separates zombie VRAM parking from truly free capacity.";
+    document.getElementById("kpi-free").textContent = "48.9%";
+    document.getElementById("kpi-free").style.color = "var(--green)";
+    document.getElementById("kpi-free-note").textContent = "481.8 / 985.5 observed GPU-h";
+    document.getElementById("kpi-parked").textContent = "205.0h";
+    document.getElementById("kpi-parked").style.color = "var(--amber)";
+    document.getElementById("kpi-parked-note").textContent = "~$221 equiv. cloud waste (14d)";
+    document.getElementById("kpi-missing").textContent = "22.5h";
+    document.getElementById("kpi-missing-note").textContent = "97.77% coverage (72 outage + 18 errors)";
+  } else {
+    callout.className = "callout danger";
+    callout.innerHTML = "<strong>What a naive util-only monitor tells your team:</strong> Claims <strong>70.4% free</strong> (+21.5 pp phantom availability) by silently merging 205.0h of VRAM-parked zombie containers and 22.5h of outage/error gaps into fake free capacity.";
+    document.getElementById("kpi-free").textContent = "70.4%";
+    document.getElementById("kpi-free").style.color = "var(--red)";
+    document.getElementById("kpi-free-note").textContent = "Inflated by +21.5 pp phantom capacity";
+    document.getElementById("kpi-parked").textContent = "Hidden";
+    document.getElementById("kpi-parked").style.color = "var(--muted)";
+    document.getElementById("kpi-parked-note").textContent = "205.0h of zombie VRAM invisible";
+    document.getElementById("kpi-missing").textContent = "0.0h";
+    document.getElementById("kpi-missing-note").textContent = "22.5h of outages silently zero-filled";
+  }
+
+  const container = document.getElementById("gpu-bars");
+  container.innerHTML = GPUS.map(g => {
+    const total = g.active + g.parked + g.free + g.missing;
+    const pA = (g.active / total) * 100;
+    const pP = (g.parked / total) * 100;
+    const pF = (g.free / total) * 100;
+    const pM = (g.missing / total) * 100;
+    const meta = isLedger
+      ? `Free VRAM P50/P90: ${g.p50}/${g.p90} GiB · Idle-parked: ${g.parked}h (~$${g.waste})`
+      : `Naive says ${(((g.parked + g.free + g.missing)/total)*100).toFixed(1)}% free (hides ${g.parked}h parked + ${g.missing}h missing)`;
+    const bar = isLedger
+      ? `<div class="seg" style="width:${pA}%;background:var(--blue)" title="Active ${g.active}h"></div>
+         <div class="seg" style="width:${pP}%;background:var(--amber)" title="Idle-Parked ${g.parked}h"></div>
+         <div class="seg" style="width:${pF}%;background:var(--green)" title="Observed Free ${g.free}h"></div>
+         <div class="seg" style="width:${pM}%;background:#475569" title="Missing ${g.missing}h"></div>`
+      : `<div class="seg" style="width:${pA}%;background:var(--blue)" title="Active ${g.active}h"></div>
+         <div class="seg" style="width:${pP+pF+pM}%;background:rgba(244,63,94,0.55)" title="Naive 'Free' ${(g.parked+g.free+g.missing).toFixed(1)}h"></div>`;
+    return `<div><div class="gpu-row-hdr"><strong>${g.name}</strong><span style="color:var(--muted);font-size:12px">${meta}</span></div><div class="seg-bar">${bar}</div></div>`;
+  }).join("");
+}
+
+setMode("ledger");
+</script>
 </body>
 </html>
