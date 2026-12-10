@@ -19,7 +19,7 @@
 ## Experience
 - **IT Support & Systems Administrator (Part-Time)** — Biomedical Imaging Lab (BIG Lab), University of Macau (Present): Linux multi-GPU server administration (NVIDIA A100 / RTX A6000), Dockerized ML training environments, lab IT and website support.
 - **Web Development Instructor** — Lat Twae (2020–2021): Front-end web development instruction and student project guidance.
-- **Freelance Web Developer** — ShalYaung (2019–2022): Responsive client websites.
+- **Freelance Web Developer** — Independent (2019–2022): Designed and built responsive websites for 5+ client companies.
 
 ## Education
 - **M.Sc. in Data Science (AI Applications)** — University of Macau (2026–2028 expected). Completed Semester 1: CISC7201 Data Science Programming (Project 01 Rank 3/291; Mini Project 3 scored 100 on graded EvalAI hidden test), CISC7021 Applied NLP, CISC7204 Data Science & Visualization, CISC7019 Web Mining, CISC7026 Intro to Deep Learning (Assignment 5 Rank #1, 0.000175 MSE).
