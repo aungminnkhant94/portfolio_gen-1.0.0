@@ -1,0 +1,38 @@
+# Aung Minn Khant (Rollo)
+
+> M.Sc. Data Science (AI Applications) student at the University of Macau (2026–2028 expected) and part-time IT Support / Systems Administrator at the Biomedical Imaging Lab (BIG Lab). Focus areas: applied machine learning, probabilistic forecasting, data pipelines, AI tooling, and Linux/Docker GPU infrastructure.
+
+## Links
+- Website: https://aungminnkhant.netlify.app/
+- CV (PDF): https://aungminnkhant.netlify.app/assets/pdf/Aung_Minn_Khant_CV.pdf
+- Email: aungminnkhant94@gmail.com
+- GitHub: https://github.com/aungminnkhant94
+- LinkedIn: https://www.linkedin.com/in/aungminnkhant94/
+
+## Selected Projects
+- **Forger** (https://github.com/aungminnkhant94/Forger | https://aungminnkhant94.github.io/Forger/): Open-source AI agent knowledge and bookmark pipeline (Python, SQLite, Next.js, TypeScript, Playwright). Zero-API-key agent mode plus optional LLM API scoring and Telegram integration. 172 commits, 68 merged PRs, 55 Python test files, passing GitHub Actions CI.
+- **RolloStake** (https://github.com/aungminnkhant94/rollostake): End-to-end football outcome forecasting and probability modeling system using Dixon-Coles goal models (including PyTorch and shot-based expected-goals challenger variants) and 14 documented context adjustment layers. SQLite store with 14,630 matches, 25,203 odds records, 3,010 squad players, 436 team-news entries, 650 predictions, and 178 settled results across 17 named competitions (78 commits, 25 test files).
+- **3D PSMA PET/CT Tumour Segmentation (nnU-Net v2)** (https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet): Top-5 Best-Paper undergraduate thesis supervised by Prof. Greta Seng Peng Mok. Benchmarked six 3D segmentation approaches with 5-fold cross-validation on NVIDIA A100 80GB and RTX A6000 GPUs. Transfer learning from 369 public AutoPET cases to a private held-out clinical dataset gained +0.23 mean Dice over zero-shot (0.6419 ensemble mean Dice; 0.6218 public external test).
+- **Falling Births & Macao's Schools (2010–2025)** (https://github.com/aungminnkhant94/cisc7204-team05-macao-education): Reproducible M.Sc. team analysis (CISC7204) of official Macao demographic and school datasets. Documented a 28.6% decline in pre-primary enrolment from 2019/20 to 2025/26 (19,265 to 13,756) with cohort lag diagnostics, projections against baselines, data dictionary, and 7 figures.
+- **gpu-ledger** (https://github.com/aungminnkhant94/gpu-ledger): Supporting lightweight Python stdlib Linux container-to-GPU memory allocation tracker with Prometheus/DCGM loopback deployment configs.
+
+## Experience
+- **IT Support & Systems Administrator (Part-Time)** — Biomedical Imaging Lab (BIG Lab), University of Macau (Present): Linux multi-GPU server administration (NVIDIA A100 / RTX A6000), Dockerized ML training environments, lab IT and website support.
+- **Web Development Instructor** — Lat Twae (2020–2021): Front-end web development instruction and student project guidance.
+- **Freelance Web Developer** — ShalYaung (2019–2022): Responsive client websites.
+
+## Education
+- **M.Sc. in Data Science (AI Applications)** — University of Macau (2026–2028 expected). Completed Semester 1: CISC7201 Data Science Programming (Project 01 Rank 3/291; Mini Project 3 scored 100 on graded EvalAI hidden test), CISC7021 Applied NLP, CISC7204 Data Science & Visualization, CISC7019 Web Mining, CISC7026 Intro to Deep Learning (Assignment 5 Rank #1, 0.000175 MSE).
+- **B.Sc. in Electrical and Computer Engineering** — University of Macau (Graduated 2026). Top-5 Best-Paper Award among ECE undergraduates.
+
+## Technical Skills
+- Languages: Python, SQL (SQLite), JavaScript, TypeScript, HTML, CSS, Bash
+- Data Science & ML: PyTorch, nnU-Net v2, NumPy, pandas, SciPy, scikit-learn, Matplotlib, statistical modeling, probability forecasting, 5-fold cross-validation, data visualization
+- Data & Web Engineering: SQLite, Next.js, Playwright, Beautiful Soup, pytest, unittest, GitHub Actions
+- Systems & Infrastructure: Linux, Docker, NVIDIA A100 / RTX A6000 administration, systemd, Nginx, Prometheus, Git
+
+## Spoken Languages
+- English (fluent), Mandarin Chinese (HSK5+, daily communication), Burmese (native)
+
+## References
+- Available upon request.

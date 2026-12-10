@@ -1,380 +1,506 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Aung Minn Khant (Rollo) — AI/ML &amp; Systems Infrastructure Engineer</title>
-<meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) at the University of Macau. Multi-GPU Linux infrastructure, fail-closed observability (gpu-ledger), 3D medical segmentation, and Python/Docker agent pipelines." />
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z2RDX8663"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3Z2RDX8663');
-</script>
-<style>
-  :root {
-    --bg: #090d16; --surface: #0f1624; --surface-2: #141d2f; --border: #1f2b42;
-    --text: #e6edf7; --muted: #8ea0bc; --accent: #38bdf8;
-    --green: #10b981; --amber: #f59e0b; --red: #f43f5e; --blue: #3b82f6;
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aung Minn Khant (Rollo) — Applied Data Science &amp; AI</title>
+  <meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) student at the University of Macau. Portfolio covering AI tools (Forger), probabilistic forecasting (RolloStake), 3D medical image segmentation (nnU-Net v2), Macao demographic analysis, and Linux/Docker GPU systems administration." />
+  <link rel="canonical" href="https://aungminnkhant.netlify.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aung Minn Khant (Rollo) — Applied Data Science &amp; AI" />
+  <meta property="og:description" content="M.Sc. Data Science (AI Applications), University of Macau. Applied machine learning, forecasting, data pipelines, and Linux/GPU systems." />
+  <meta property="og:url" content="https://aungminnkhant.netlify.app/" />
+  <!-- Structured profile data for search engines, ATS parsers, and AI readers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aung Minn Khant",
+    "alternateName": "Rollo",
+    "url": "https://aungminnkhant.netlify.app/",
+    "email": "mailto:aungminnkhant94@gmail.com",
+    "jobTitle": "M.Sc. Data Science (AI Applications) Student & Part-Time Systems Administrator",
+    "description": "Graduate student in Data Science (AI Applications) at the University of Macau and part-time IT Support / Systems Administrator at the Biomedical Imaging Lab (BIG Lab). Builds applied machine learning pipelines, probabilistic forecasting models, AI developer tools, and Dockerized Linux GPU workflows.",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Macau — Biomedical Imaging Lab (BIG Lab)"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Macau"
+    },
+    "sameAs": [
+      "https://github.com/aungminnkhant94",
+      "https://www.linkedin.com/in/aungminnkhant94/",
+      "https://x.com/rollinrollo94"
+    ],
+    "knowsLanguage": ["English", "Mandarin Chinese", "Burmese"],
+    "knowsAbout": [
+      "Applied Data Science",
+      "Machine Learning",
+      "Deep Learning",
+      "Probabilistic Forecasting",
+      "Dixon-Coles Modeling",
+      "3D Medical Image Segmentation",
+      "nnU-Net v2",
+      "PyTorch",
+      "Python",
+      "SQL",
+      "SQLite",
+      "Data Pipelines",
+      "AI Agent Tooling",
+      "Linux Systems Administration",
+      "Docker",
+      "NVIDIA GPU Infrastructure"
+    ]
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    line-height: 1.55; -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
-  nav {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
-  }
-  .brand { font-weight: 700; letter-spacing: -0.02em; font-size: 16px; }
-  .brand span { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; align-items: center; }
-  .nav-links a { color: var(--muted); text-decoration: none; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links a.nav-cv {
-    color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
-    padding: 4px 10px; border-radius: 6px; font-weight: 600;
-  }
-  .nav-links a.nav-cv:hover { background: rgba(56,189,248,0.12); }
+  </script>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z2RDX8663"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3Z2RDX8663');
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f7f8f7;
+      --text: #141917;
+      --text-secondary: #3f4944;
+      --text-muted: #616d67;
+      --border: #dfe4e1;
+      --accent: #244b3c;
+      --accent-hover: #1a382c;
+      --radius: 8px;
+      --max-w: 840px;
+    }
 
-  .hero { margin-bottom: 28px; }
-  .eyebrow {
-    display: inline-block; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px;
-    color: var(--accent); background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.25);
-    padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
-  }
-  h1 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 34px); line-height: 1.2; letter-spacing: -0.025em; }
-  .sub { margin: 0 0 18px; color: var(--muted); max-width: 740px; font-size: 15px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 8px;
-    font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--border);
-    color: var(--text); background: var(--surface); transition: border-color .15s, opacity .15s;
-  }
-  .btn:hover { border-color: var(--accent); }
-  .btn-primary { background: var(--accent); color: #06101e; border-color: var(--accent); }
-  .btn-primary:hover { opacity: 0.92; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  .section-hdr {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    margin: 32px 0 14px;
-  }
-  h2 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
-    margin-bottom: 16px;
-  }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-  /* Interactive Naive vs Ledger Toggle */
-  .toggle-bar {
-    display: inline-flex; background: var(--bg); border: 1px solid var(--border);
-    border-radius: 8px; padding: 3px; gap: 4px;
-  }
-  .toggle-btn {
-    border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 6px;
-    font-size: 12px; font-weight: 600; cursor: pointer;
-  }
-  .toggle-btn.active { background: var(--surface-2); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
-  .toggle-btn.active.warn-tab { color: var(--red); }
-  .toggle-btn.active.ok-tab { color: var(--green); }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
 
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 16px 0; }
-  .kpi {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-  }
-  .kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-  .kpi-val { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .kpi-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 52px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { font-weight: 700; font-size: 14.5px; color: var(--text); letter-spacing: -0.015em; }
+    .brand:hover { text-decoration: none; color: var(--accent); }
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    nav a { color: var(--text-secondary); font-weight: 500; }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+    .nav-cta {
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--accent); color: #ffffff; }
 
-  .callout {
-    border-left: 3px solid var(--green); background: rgba(16,185,129,0.08);
-    padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 13px; margin-bottom: 16px;
-  }
-  .callout.danger { border-left-color: var(--red); background: rgba(244,63,94,0.08); }
+    .hero { padding: 34px 0 24px; border-bottom: 1px solid var(--border); }
+    .role-line { font-size: 12.5px; font-weight: 600; color: var(--accent); letter-spacing: 0.015em; margin: 0 0 6px; }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+    h1 .preferred { font-weight: 400; color: var(--text-muted); font-size: 0.7em; }
+    .summary { margin: 0 0 16px; max-width: 680px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
 
-  .gpu-bars { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-  .gpu-row-hdr { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
-  .seg-bar { display: flex; height: 14px; border-radius: 6px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); }
-  .seg { height: 100%; transition: width .25s ease; }
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 12px; }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+    .facts dt {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .facts dd { margin: 0; font-size: 12.5px; font-weight: 500; color: var(--text); line-height: 1.35; }
 
-  .proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  @media (max-width: 680px) { .proof-grid { grid-template-columns: 1fr; } }
-  .proof-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-  }
-  .proof-card h3 { margin: 0 0 6px; font-size: 16px; }
-  .proof-meta { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--accent); margin-bottom: 8px; }
-  .proof-card p { margin: 0; font-size: 13px; color: var(--muted); }
-  .proof-stats {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px;
-    font-family: ui-monospace, SFMono-Regular, monospace;
-  }
-  .pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; color: var(--text); }
-  .pill a { color: var(--accent); text-decoration: none; }
-  .pill a:hover { text-decoration: underline; }
+    section.block { padding: 26px 0; border-bottom: 1px solid var(--border); }
+    section.block:last-of-type { border-bottom: none; }
+    .section-title { margin: 0 0 14px; font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
-  th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
-  code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; background: var(--bg); padding: 2px 6px; border-radius: 4px; word-break: break-word; }
-  footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-</style>
+    .project-list { display: flex; flex-direction: column; gap: 12px; }
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-bottom: 2px;
+    }
+    .project-card h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .project-links { display: flex; gap: 12px; font-size: 12.5px; font-weight: 600; }
+    .project-category { font-size: 11.5px; font-weight: 600; color: var(--accent); margin: 0 0 6px; }
+    .project-card p { margin: 0 0 6px; font-size: 13px; color: var(--text-secondary); }
+    .project-points { margin: 0 0 8px; padding-left: 17px; font-size: 12.5px; color: var(--text-secondary); }
+    .project-points li { margin-bottom: 2px; }
+    .project-points strong { color: var(--text); font-weight: 600; }
+    .stack-line { font-size: 11px; color: var(--text-muted); margin: 0; }
+    .stack-line span {
+      display: inline-block;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin: 2px 4px 0 0;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .additional-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .additional-box h3 {
+      margin: 0 0 5px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .additional-box ul { margin: 0; padding-left: 17px; }
+    .additional-box li { margin-bottom: 2px; }
+    .additional-box li:last-child { margin-bottom: 0; }
+
+    .entry-list { display: flex; flex-direction: column; gap: 14px; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+    .entry h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
+    .entry-org { font-size: 13px; color: var(--accent); font-weight: 500; margin: 1px 0 4px; }
+    .entry-date { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
+    .entry p, .entry ul { margin: 0; font-size: 13px; color: var(--text-secondary); }
+    .entry ul { padding-left: 17px; }
+    .entry li { margin-bottom: 2px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+    .skill-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+    }
+    .skill-group dt {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .skill-group dd { margin: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 28px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 0 20px; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .site-header { position: static; border-bottom: 1px solid #ccc; }
+      nav, .actions { display: none; }
+      .hero { padding: 10px 0 12px; }
+      section.block { padding: 14px 0; }
+      .project-card, .skill-group { border-color: #d1d5db; background: #fff; break-inside: avoid; }
+      a { color: #000; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <div class="brand">Aung Minn Khant <span>AI/ML &amp; Systems Infrastructure</span></div>
-    <div class="nav-links">
-      <a href="#flagship">Flagship Proof</a>
-      <a href="#systems">Verified Work</a>
-      <a href="#evidence">Verification Discipline</a>
-      <a href="https://github.com/aungminnkhant94" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/aungminnkhant94/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="nav-cv" href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Aung Minn Khant</a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cta" href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <section class="hero">
-    <div class="eyebrow">90-SECOND ENGINEERING PROOF · UNIVERSITY OF MACAU (MSc DATA SCIENCE / BSc ECE)</div>
-    <h1>I build fail-closed GPU infrastructure, data pipelines, and verification harnesses.</h1>
-    <p class="sub">
-      Part-time IT Support / System Administrator (NVIDIA A100-80GB &amp; dual RTX A6000) at UM Biomedical Imaging Lab.
-      I ship reproducible Python, Linux, and Docker systems where telemetry outages, distribution shift, and silent failures are caught by code rather than hidden behind green logs.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener">gpu-ledger on GitHub ↗</a>
-      <a class="btn" href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">Download CV (PDF) ↗</a>
-      <a class="btn" href="https://github.com/aungminnkhant94/Forger" target="_blank" rel="noopener">Forger (204 Tests) ↗</a>
-      <a class="btn" href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet" target="_blank" rel="noopener">nnU-Net 3D FYP (Top-5) ↗</a>
-      <a class="btn" href="mailto:aungminnkhant94@gmail.com">aungminnkhant94@gmail.com</a>
+  <main id="top" class="container">
+    <section class="hero" aria-label="Introduction">
+      <p class="role-line">Applied Data Science, Machine Learning &amp; AI Engineering</p>
+      <h1>Aung Minn Khant <span class="preferred">(Rollo)</span></h1>
+      <p class="summary">
+        M.Sc. Data Science (AI Applications) student at the University of Macau and part-time IT Support
+        &amp; Systems Administrator at BIG Lab. I build applied machine learning pipelines, probabilistic
+        forecasting models, AI tools, and reproducible Linux/Docker workflows grounded in real data.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="btn" href="mailto:aungminnkhant94@gmail.com">aungminnkhant94@gmail.com</a>
+        <a class="btn" href="https://github.com/aungminnkhant94" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/aungminnkhant94/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <dl class="facts">
+        <div>
+          <dt>Degree</dt>
+          <dd>M.Sc. Data Science, UM (2026–2028)</dd>
+        </div>
+        <div>
+          <dt>Current Role</dt>
+          <dd>Systems Admin (PT), BIG Lab</dd>
+        </div>
+        <div>
+          <dt>Honor</dt>
+          <dd>Top-5 Best Paper, ECE Thesis (2026)</dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>English, Mandarin (HSK5+ daily), Burmese</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="projects" class="block">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-head">
+            <h3>Forger — AI Agent Knowledge &amp; Bookmark Pipeline</h3>
+            <div class="project-links">
+              <a href="https://github.com/aungminnkhant94/Forger" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://aungminnkhant94.github.io/Forger/" target="_blank" rel="noopener">Live Site</a>
+            </div>
+          </div>
+          <p class="project-category">AI Engineering &amp; Software Systems · Open Source (MIT)</p>
+          <p>Turns saved web links, posts, and journal papers into a scored, searchable local knowledge base with a zero-API-key agent workflow, optional LLM API scoring, a web dashboard, and Telegram bot support.</p>
+          <ul class="project-points">
+            <li><strong>Safety &amp; reliability:</strong> Refuses empty or bot-blocked scrapes instead of guessing, locks concurrent writes, blocks private/local URLs, and keeps real bookmarks private by default.</li>
+            <li><strong>Proof:</strong> 172 commits, 68 merged pull requests, 55 Python test files, green GitHub Actions CI, and demo video.</li>
+          </ul>
+          <p class="stack-line"><span>Python</span><span>SQLite</span><span>Next.js</span><span>TypeScript</span><span>Playwright</span><span>pytest</span><span>GitHub Actions</span></p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>RolloStake — Football Outcome Forecasting &amp; Probability System</h3>
+            <div class="project-links">
+              <a href="https://github.com/aungminnkhant94/rollostake" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <p class="project-category">Applied Data Science &amp; Statistical Modeling</p>
+          <p>End-to-end match outcome forecasting pipeline combining Dixon-Coles goal models (plus PyTorch and shot-based expected-goals challenger variants) with 14 documented context adjustments (form, schedule strength, injuries, rest, and fatigue).</p>
+          <ul class="project-points">
+            <li><strong>Real dataset:</strong> SQLite store with 14,630 matches, 25,203 odds records, 3,010 squad players, 436 team-news entries, 650 predictions, and 178 settled outcomes across 17 named competitions.</li>
+            <li><strong>Evaluation:</strong> Separates forecasting, review, publication, and settlement; shadow-tests newer models before promotion (78 commits, 25 test files, static HTML dashboard).</li>
+          </ul>
+          <p class="stack-line"><span>Python</span><span>NumPy</span><span>SciPy</span><span>PyTorch</span><span>SQLite</span><span>Beautiful Soup</span><span>Playwright</span></p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>3D PSMA PET/CT Tumour Segmentation (nnU-Net v2)</h3>
+            <div class="project-links">
+              <a href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <p class="project-category">Deep Learning &amp; Medical Imaging · Top-5 Best Paper Award (B.Sc. Thesis)</p>
+          <p>Compared six 3D segmentation methods (classical thresholding, whole-body 3D nnU-Net v2, ROI cropping, PET-only, and residual-encoder) across five-fold cross-validation on NVIDIA A100 80GB and RTX A6000 GPUs (supervised by Prof. Greta Seng Peng Mok).</p>
+          <ul class="project-points">
+            <li><strong>Results:</strong> Transfer learning from 369 public AutoPET cases to a private held-out clinical test set added +0.23 mean Dice over zero-shot (0.6419 five-fold ensemble; 0.6218 public external test).</li>
+            <li><strong>Data integrity:</strong> Patient-grouped splits to prevent crop leakage, fixed CT/PET channel swap, coordinate-safe ROI cropping, and documented best/worst cases in ITK-SNAP.</li>
+          </ul>
+          <p class="stack-line"><span>Python</span><span>PyTorch</span><span>nnU-Net v2</span><span>SimpleITK</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Docker</span></p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>Falling Births &amp; Macao’s Schools (2010–2025)</h3>
+            <div class="project-links">
+              <a href="https://github.com/aungminnkhant94/cisc7204-team05-macao-education" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <p class="project-category">Data Analysis &amp; Visualization · M.Sc. Team Project (CISC7204)</p>
+          <p>Reproducible analysis of official Macao government data measuring how declining births propagate through pre-primary, primary, and secondary enrolment alongside class size, teacher counts, and public expenditure.</p>
+          <ul class="project-points">
+            <li><strong>Finding:</strong> Pre-primary enrolment fell 28.6% from its 2019/20 peak (19,265 to 13,756 in 2025/26) while secondary enrolment kept rising; includes cohort projections against baselines, data dictionary, and 7 figures.</li>
+          </ul>
+          <p class="stack-line"><span>Python</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>Jupyter</span></p>
+        </article>
+      </div>
+
+      <div class="additional-box">
+        <h3>Additional Work &amp; Coursework</h3>
+        <ul>
+          <li><strong><a href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener">gpu-ledger</a>:</strong> Supporting Python standard-library monitor for Linux container GPU memory allocation without Docker socket access, with loopback-only Prometheus/DCGM configs.</li>
+          <li><strong>M.Sc. Sem 1 Highlights (UM, 2026):</strong> CISC7201 Project 01 Rank 3 / 291; CISC7201 Mini Project 3 score 100 on graded EvalAI hidden test; CISC7026 Assignment 5 Rank #1 (0.000175 MSE).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience" class="block">
+      <h2 class="section-title">Work Experience</h2>
+      <div class="entry-list">
+        <article class="entry">
+          <div class="entry-head">
+            <h3>IT Support &amp; Systems Administrator (Part-Time)</h3>
+            <span class="entry-date">Present</span>
+          </div>
+          <p class="entry-org">Biomedical Imaging Lab (BIG Lab), University of Macau</p>
+          <ul>
+            <li>Administer shared Linux multi-GPU infrastructure (NVIDIA A100 and RTX A6000) and Dockerized deep-learning training environments.</li>
+            <li>Provide ongoing lab IT support, environment troubleshooting, and research website updates.</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Web Development Instructor</h3>
+            <span class="entry-date">2020 – 2021</span>
+          </div>
+          <p class="entry-org">Lat Twae</p>
+          <p>Taught practical front-end web development fundamentals and guided student website projects.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Freelance Web Developer</h3>
+            <span class="entry-date">2019 – 2022</span>
+          </div>
+          <p class="entry-org">ShalYaung</p>
+          <p>Designed and built responsive websites for client projects.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="block">
+      <h2 class="section-title">Education</h2>
+      <div class="entry-list">
+        <article class="entry">
+          <div class="entry-head">
+            <h3>M.Sc. in Data Science (AI Applications)</h3>
+            <span class="entry-date">2026 – 2028 (Expected)</span>
+          </div>
+          <p class="entry-org">University of Macau</p>
+          <p>Semester 1 completed: Data Science Programming, Applied NLP, Data Science &amp; Visualization, Web Mining, and Intro to Deep Learning.</p>
+        </article>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>B.Sc. in Electrical and Computer Engineering</h3>
+            <span class="entry-date">Graduated 2026</span>
+          </div>
+          <p class="entry-org">University of Macau</p>
+          <p>Top-5 Best Paper Award among ECE undergraduates for 3D PSMA PET/CT tumour segmentation thesis (supervised by Prof. Greta Seng Peng Mok).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="block">
+      <h2 class="section-title">Technical Skills</h2>
+      <dl class="skills-grid">
+        <div class="skill-group">
+          <dt>Languages</dt>
+          <dd>Python, SQL (SQLite), JavaScript, TypeScript, HTML, CSS, Bash</dd>
+        </div>
+        <div class="skill-group">
+          <dt>Data Science &amp; ML</dt>
+          <dd>PyTorch, nnU-Net v2, NumPy, pandas, SciPy, scikit-learn, Matplotlib, statistical modeling, probability forecasting, 5-fold cross-validation</dd>
+        </div>
+        <div class="skill-group">
+          <dt>Data &amp; Web Engineering</dt>
+          <dd>SQLite, Next.js, Playwright, Beautiful Soup, pytest, unittest, GitHub Actions, scraping &amp; validation pipelines</dd>
+        </div>
+        <div class="skill-group">
+          <dt>Systems &amp; Infrastructure</dt>
+          <dd>Linux, Docker, NVIDIA A100 / RTX A6000 administration, systemd, Nginx, Prometheus, Git</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Aung Minn Khant (Rollo)</strong> · References available upon request.</div>
+      <div class="footer-links">
+        <a href="mailto:aungminnkhant94@gmail.com">aungminnkhant94@gmail.com</a>
+        <a href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="https://github.com/aungminnkhant94" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/aungminnkhant94/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
     </div>
-  </section>
-
-  <!-- FLAGSHIP INTERACTIVE PROOF -->
-  <div class="section-hdr" id="flagship">
-    <h2>Flagship System: gpu-ledger (Sanitized Open-Source Release of Lab GPU Monitor)</h2>
-    <div class="toggle-bar" role="tablist" aria-label="Telemetry view mode">
-      <button class="toggle-btn active ok-tab" id="btn-ledger" onclick="setMode('ledger')">gpu-ledger (Fail-Closed 4-State)</button>
-      <button class="toggle-btn" id="btn-naive" onclick="setMode('naive')">Naive Util-Only Monitor</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <div id="mode-callout" class="callout">
-      <strong>Fail-closed 4-state accounting:</strong> Maps compute PIDs to Docker containers via <code>/proc/&lt;pid&gt;/cgroup</code> (zero Docker socket, zero open ports, stdlib-only), isolates <code>nvidia-smi</code> errors as <code>-1</code> instead of <code>0</code>, and separates zombie VRAM parking from truly free capacity.
-    </div>
-
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-lbl">Reported Free Capacity</div>
-        <div class="kpi-val" id="kpi-free" style="color:var(--green)">48.9%</div>
-        <div class="kpi-note" id="kpi-free-note">481.8 / 985.5 observed GPU-h</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">Idle-Parked Waste Detected</div>
-        <div class="kpi-val" id="kpi-parked" style="color:var(--amber)">205.0h</div>
-        <div class="kpi-note" id="kpi-parked-note">~$221 equiv. cloud waste (14d)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">Missing / Errored Polls</div>
-        <div class="kpi-val" id="kpi-missing" style="color:var(--muted)">22.5h</div>
-        <div class="kpi-note" id="kpi-missing-note">97.77% coverage (72 outage + 18 errors)</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">Compute Active</div>
-        <div class="kpi-val" style="color:var(--blue)">298.7h</div>
-        <div class="kpi-note">Util &ge; 5% on valid samples</div>
-      </div>
-    </div>
-
-    <div class="gpu-bars" id="gpu-bars"></div>
-
-    <div class="legend">
-      <span><span class="dot" style="background:var(--blue)"></span>Compute Active</span>
-      <span><span class="dot" style="background:var(--amber)"></span>Idle-Parked (VRAM &ge;1 GiB, Util &lt;5%)</span>
-      <span><span class="dot" style="background:var(--green)"></span>Truly Free (Observed)</span>
-      <span><span class="dot" style="background:#475569"></span>Missing / Errored Telemetry</span>
-    </div>
-
-    <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
-      Reproduce on any laptop (zero dependencies, 10/10 unit tests passing, CI green on Python 3.10–3.12):
-      <code>PYTHONPATH=src python -m gpu_ledger.cli demo --days 14 --step-minutes 5 --seed 42</code>
-      <br/><em>Provenance:</em> Generalized from production monitoring built for a shared NVIDIA A100-80GB + dual RTX A6000 research cluster; numbers above come from the deterministic synthetic 14-day benchmark in <a href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener" style="color:var(--accent)">github.com/aungminnkhant94/gpu-ledger</a> (zero private lab data or hostnames).
-    </div>
-  </div>
-
-  <!-- VERIFIED SYSTEMS PORTFOLIO -->
-  <div class="section-hdr" id="systems">
-    <h2>Four Verified Systems (Code, Benchmarks &amp; Production Ops)</h2>
-  </div>
-  <div class="proof-grid">
-    <div class="proof-card">
-      <div>
-        <div class="proof-meta">ML INFRASTRUCTURE · PYTHON STDLIB · LINUX / SYSTEMD</div>
-        <h3>1. gpu-ledger (Multi-GPU Attribution &amp; Waste Audit)</h3>
-        <p>Zero-dependency Linux cgroup v1/v2 + <code>nvidia-smi</code> daemon paired with loopback-only DCGM/Prometheus/cAdvisor. Catches zombie containers holding 28–40 GiB VRAM at &lt;3% compute and stops failed polls from reporting fake availability.</p>
-      </div>
-      <div class="proof-stats">
-        <span class="pill">10/10 tests · CI green</span>
-        <span class="pill">+21.5 pp false-free removed</span>
-        <span class="pill"><a href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener">Repo ↗</a></span>
-      </div>
-    </div>
-
-    <div class="proof-card">
-      <div>
-        <div class="proof-meta">DATA SYSTEMS &amp; EVALUATION · DISTRIBUTION SHIFT</div>
-        <h3>2. CISC7201 — Shifted-Pool Anomaly Detection</h3>
-        <p>Ranked 3/291 on Project 01 (F1 99.999925, +485 true detections, 0 added FP). On the Lotus Arena shifted 10,000-account hosted split, diagnosed 60/820 missed violations via unlabeled feature-distribution checks and block-length cuts to lift F1 from 96.20 to 100.00.</p>
-      </div>
-      <div class="proof-stats">
-        <span class="pill">Rank 3 / 291 (P1)</span>
-        <span class="pill">F1 96.20 → 100.00 (P2)</span>
-        <span class="pill">820 TP · 0 FP · 0 FN</span>
-      </div>
-    </div>
-
-    <div class="proof-card">
-      <div>
-        <div class="proof-meta">AGENT PIPELINES · PYTHON · SQLITE · NEXT.JS</div>
-        <h3>3. Forger — Headless Agent Knowledge Pipeline</h3>
-        <p>Open-source bookmark-to-knowledge engine with zero-API-key agent mode (<code>forge add --agent</code> → structured scoring → SQLite + Next.js dashboard + Telegram lane). Clean MIT open-source extraction from a daily-running system.</p>
-      </div>
-      <div class="proof-stats">
-        <span class="pill">204/204 pytest pass</span>
-        <span class="pill">MIT OSS</span>
-        <span class="pill"><a href="https://github.com/aungminnkhant94/Forger" target="_blank" rel="noopener">Repo ↗</a></span>
-      </div>
-    </div>
-
-    <div class="proof-card">
-      <div>
-        <div class="proof-meta">3D MEDICAL IMAGING · PYTORCH · NNU-NET V2 · MONAI</div>
-        <h3>4. Whole-Body PSMA PET/CT &amp; SPECT/CT Segmentation</h3>
-        <p>Top-5 Best-Paper undergraduate FYP at UM Biomedical Imaging Lab. Containerized multi-GPU 3D U-Net / nnU-Net v2 training with 128³ patch sampling, 5-fold cross-validation, Dice/HD95/IoU tracking, and ITK-SNAP error diagnosis.</p>
-      </div>
-      <div class="proof-stats">
-        <span class="pill">Top-5 Best Paper</span>
-        <span class="pill">5-Fold CV</span>
-        <span class="pill"><a href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet" target="_blank" rel="noopener">Repo ↗</a></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- EVIDENCE DISCIPLINE -->
-  <div class="section-hdr" id="evidence">
-    <h2>How I Engineer Reliability (Field Rules Applied Across Projects)</h2>
-  </div>
-  <div class="card" style="overflow-x:auto">
-    <table>
-      <thead>
-        <tr><th>Failure Mode</th><th>What Naive Systems Do</th><th>What My Code Does Instead</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Transport ≠ Truth</strong></td>
-          <td>Treat HTTP 200 or exit code 0 as valid output</td>
-          <td>Verify payload structure, row counts, and SHA-256 against expectations</td>
-        </tr>
-        <tr>
-          <td><strong>Missing ≠ Zero</strong></td>
-          <td>Turn failed <code>nvidia-smi</code> polls into <code>0</code> active containers</td>
-          <td>Emit fail-closed <code>-1</code> error heartbeats and report coverage separately</td>
-        </tr>
-        <tr>
-          <td><strong>Local Score ≠ Next Pool</strong></td>
-          <td>Ship when local validation hits 100% F1</td>
-          <td>Compare unlabeled feature distributions against the target split before cutting</td>
-        </tr>
-        <tr>
-          <td><strong>Freeze Before Deciding</strong></td>
-          <td>Backfill live quotes/metrics over historical decisions</td>
-          <td>Freeze and hash decision inputs at capture time; keep audit ledgers append-only</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <footer>
-    <span>Aung Minn Khant (Rollo) · University of Macau · MSc Data Science (AI Applications)</span>
-    <span>
-      <a href="assets/pdf/Aung_Minn_Khant_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> ·
-      <a href="https://github.com/aungminnkhant94" target="_blank" rel="noopener">github.com/aungminnkhant94</a> ·
-      <a href="https://www.linkedin.com/in/aungminnkhant94/" target="_blank" rel="noopener">linkedin.com/in/aungminnkhant94</a> ·
-      <a href="mailto:aungminnkhant94@gmail.com">aungminnkhant94@gmail.com</a>
-    </span>
   </footer>
-</div>
-
-<script>
-const GPUS = [
-  { name: "GPU 0 — NVIDIA A100-SXM4-80GB", active: 151.3, parked: 53.7, free: 123.5, missing: 7.5, p50: 39.8, p90: 18.4, waste: 101 },
-  { name: "GPU 1 — NVIDIA RTX A6000 (48GB)", active: 79.8,  parked: 127.4, free: 121.3, missing: 7.5, p50: 20.1, p90: 12.9, waste: 101 },
-  { name: "GPU 2 — NVIDIA RTX A6000 (48GB)", active: 67.6,  parked: 23.9,  free: 237.0, missing: 7.5, p50: 47.7, p90: 29.1, waste: 19  },
-];
-
-function setMode(mode) {
-  const isLedger = mode === "ledger";
-  document.getElementById("btn-ledger").className = "toggle-btn" + (isLedger ? " active ok-tab" : "");
-  document.getElementById("btn-naive").className = "toggle-btn" + (!isLedger ? " active warn-tab" : "");
-
-  const callout = document.getElementById("mode-callout");
-  if (isLedger) {
-    callout.className = "callout";
-    callout.innerHTML = "<strong>Fail-closed 4-state accounting:</strong> Maps compute PIDs to Docker containers via <code>/proc/&lt;pid&gt;/cgroup</code> (zero Docker socket, zero open ports, stdlib-only), isolates <code>nvidia-smi</code> errors as <code>-1</code> instead of <code>0</code>, and separates zombie VRAM parking from truly free capacity.";
-    document.getElementById("kpi-free").textContent = "48.9%";
-    document.getElementById("kpi-free").style.color = "var(--green)";
-    document.getElementById("kpi-free-note").textContent = "481.8 / 985.5 observed GPU-h";
-    document.getElementById("kpi-parked").textContent = "205.0h";
-    document.getElementById("kpi-parked").style.color = "var(--amber)";
-    document.getElementById("kpi-parked-note").textContent = "~$221 equiv. cloud waste (14d)";
-    document.getElementById("kpi-missing").textContent = "22.5h";
-    document.getElementById("kpi-missing-note").textContent = "97.77% coverage (72 outage + 18 errors)";
-  } else {
-    callout.className = "callout danger";
-    callout.innerHTML = "<strong>What a naive util-only monitor tells your team:</strong> Claims <strong>70.4% free</strong> (+21.5 pp phantom availability) by silently merging 205.0h of VRAM-parked zombie containers and 22.5h of outage/error gaps into fake free capacity.";
-    document.getElementById("kpi-free").textContent = "70.4%";
-    document.getElementById("kpi-free").style.color = "var(--red)";
-    document.getElementById("kpi-free-note").textContent = "Inflated by +21.5 pp phantom capacity";
-    document.getElementById("kpi-parked").textContent = "Hidden";
-    document.getElementById("kpi-parked").style.color = "var(--muted)";
-    document.getElementById("kpi-parked-note").textContent = "205.0h of zombie VRAM invisible";
-    document.getElementById("kpi-missing").textContent = "0.0h";
-    document.getElementById("kpi-missing-note").textContent = "22.5h of outages silently zero-filled";
-  }
-
-  const container = document.getElementById("gpu-bars");
-  container.innerHTML = GPUS.map(g => {
-    const total = g.active + g.parked + g.free + g.missing;
-    const pA = (g.active / total) * 100;
-    const pP = (g.parked / total) * 100;
-    const pF = (g.free / total) * 100;
-    const pM = (g.missing / total) * 100;
-    const meta = isLedger
-      ? `Free VRAM P50/P90: ${g.p50}/${g.p90} GiB · Idle-parked: ${g.parked}h (~$${g.waste})`
-      : `Naive says ${(((g.parked + g.free + g.missing)/total)*100).toFixed(1)}% free (hides ${g.parked}h parked + ${g.missing}h missing)`;
-    const bar = isLedger
-      ? `<div class="seg" style="width:${pA}%;background:var(--blue)" title="Active ${g.active}h"></div>
-         <div class="seg" style="width:${pP}%;background:var(--amber)" title="Idle-Parked ${g.parked}h"></div>
-         <div class="seg" style="width:${pF}%;background:var(--green)" title="Observed Free ${g.free}h"></div>
-         <div class="seg" style="width:${pM}%;background:#475569" title="Missing ${g.missing}h"></div>`
-      : `<div class="seg" style="width:${pA}%;background:var(--blue)" title="Active ${g.active}h"></div>
-         <div class="seg" style="width:${pP+pF+pM}%;background:rgba(244,63,94,0.55)" title="Naive 'Free' ${(g.parked+g.free+g.missing).toFixed(1)}h"></div>`;
-    return `<div><div class="gpu-row-hdr"><strong>${g.name}</strong><span style="color:var(--muted);font-size:12px">${meta}</span></div><div class="seg-bar">${bar}</div></div>`;
-  }).join("");
-}
-
-setMode("ledger");
-</script>
 </body>
 </html>
