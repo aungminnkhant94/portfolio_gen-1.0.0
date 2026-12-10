@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Aung Minn Khant (Rollo) — Applied Data Science &amp; AI</title>
-  <meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) student at the University of Macau. Portfolio featuring RolloStake (football outcome forecasting), Forger (AI agent knowledge pipeline), gpu-ledger (shared lab GPU availability tracker), and Linux/Docker systems administration." />
+  <meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) student at the University of Macau. Portfolio featuring RolloStake (football outcome forecasting), Forger (AI agent knowledge pipeline), 3D PSMA PET/CT tumour segmentation (nnU-Net v2), gpu-ledger (shared lab GPU availability tracker), and Linux/Docker systems administration." />
   <link rel="canonical" href="https://aungminnkhant.netlify.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Aung Minn Khant (Rollo) — Applied Data Science &amp; AI" />
@@ -364,6 +364,22 @@
             <li><strong>Sources &amp; workflow:</strong> Handles articles, X posts, Hacker News, WeChat, and journal paper metadata (Nature, ACS, Cell, bioRxiv), with full-text search, weekly digests, and a browsable Next.js dashboard.</li>
           </ul>
           <p class="stack-line"><span>Python</span><span>SQLite</span><span>Next.js</span><span>TypeScript</span><span>Playwright</span><span>pytest</span><span>GitHub Actions</span></p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3>3D PSMA PET/CT Tumour Segmentation (nnU-Net v2)</h3>
+            <div class="project-links">
+              <a href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <p class="project-category">Deep Learning &amp; Medical Imaging · Top-5 Best Paper Award (B.Sc. Thesis)</p>
+          <p>Compared six 3D segmentation methods (classical thresholding, whole-body 3D nnU-Net v2, ROI cropping, PET-only, and residual-encoder) across five-fold cross-validation on NVIDIA A100 80GB and RTX A6000 GPUs (supervised by Prof. Greta Seng Peng Mok).</p>
+          <ul class="project-points">
+            <li><strong>Results:</strong> Transfer learning from 369 public AutoPET cases to a private held-out clinical test set added +0.23 mean Dice over zero-shot (0.6419 five-fold ensemble; 0.6218 public external test).</li>
+            <li><strong>Data integrity:</strong> Patient-grouped splits to prevent crop leakage, fixed CT/PET channel swap, coordinate-safe ROI cropping, and documented best/worst cases in ITK-SNAP.</li>
+          </ul>
+          <p class="stack-line"><span>Python</span><span>PyTorch</span><span>nnU-Net v2</span><span>SimpleITK</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Docker</span></p>
         </article>
 
         <article class="project-card">
