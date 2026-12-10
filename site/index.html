@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Aung Minn Khant (Rollo) — Applied Data Science &amp; AI</title>
-  <meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) student at the University of Macau. Portfolio covering AI tools (Forger), probabilistic forecasting (RolloStake), 3D medical image segmentation (nnU-Net v2), Macao demographic analysis, and Linux/Docker GPU systems administration." />
+  <meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) student at the University of Macau. Portfolio featuring RolloStake (football outcome forecasting), Forger (AI agent knowledge pipeline), gpu-ledger (shared lab GPU availability tracker), and Linux/Docker systems administration." />
   <link rel="canonical" href="https://aungminnkhant.netlify.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Aung Minn Khant (Rollo) — Applied Data Science &amp; AI" />
@@ -336,13 +336,29 @@
       <div class="project-list">
         <article class="project-card">
           <div class="project-head">
+            <h3>RolloStake — Football Outcome Forecasting &amp; Probability System</h3>
+            <div class="project-links">
+              <a href="https://github.com/aungminnkhant94/rollostake" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+          <p class="project-category">Applied Data Science &amp; Statistical Modeling</p>
+          <p>End-to-end match outcome forecasting pipeline built and refined over time, combining Dixon-Coles goal models (including PyTorch and shot-based expected-goals variants) with 14 inspectable context adjustments for form, schedule strength, injuries, rest days, and fatigue.</p>
+          <ul class="project-points">
+            <li><strong>Real dataset:</strong> SQLite store with 14,630 matches, 25,203 odds records, 3,010 squad players, 436 team-news entries, 650 predictions, and 178 settled outcomes across 17 named competitions.</li>
+            <li><strong>Workflow &amp; evaluation:</strong> Separates forecasting, review, publication, and settlement; shadow-tests newer models before promotion, with automated tests and a static HTML dashboard.</li>
+          </ul>
+          <p class="stack-line"><span>Python</span><span>NumPy</span><span>SciPy</span><span>PyTorch</span><span>SQLite</span><span>Beautiful Soup</span><span>Playwright</span></p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
             <h3>Forger — AI Agent Knowledge &amp; Bookmark Pipeline</h3>
             <div class="project-links">
               <a href="https://github.com/aungminnkhant94/Forger" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
           <p class="project-category">AI Engineering &amp; Software Systems · Open Source (MIT)</p>
-          <p>Turns saved web links, posts, and journal papers into a scored, searchable local knowledge base with a zero-API-key agent workflow, optional LLM API scoring, a web dashboard, and Telegram bot support.</p>
+          <p>Open-source release of my long-running personal knowledge and bookmarking system. Turns saved web links, posts, and journal papers into a scored, searchable local library using a zero-API-key agent workflow, optional LLM API scoring, a web dashboard, and Telegram bot support.</p>
           <ul class="project-points">
             <li><strong>Safety &amp; reliability:</strong> Refuses empty or bot-blocked scrapes instead of guessing, locks concurrent writes, blocks private/local URLs, and keeps real bookmarks private by default.</li>
             <li><strong>Sources &amp; workflow:</strong> Handles articles, X posts, Hacker News, WeChat, and journal paper metadata (Nature, ACS, Cell, bioRxiv), with full-text search, weekly digests, and a browsable Next.js dashboard.</li>
@@ -352,58 +368,19 @@
 
         <article class="project-card">
           <div class="project-head">
-            <h3>RolloStake — Football Outcome Forecasting &amp; Probability System</h3>
+            <h3>gpu-ledger — Shared Lab GPU Availability Tracker</h3>
             <div class="project-links">
-              <a href="https://github.com/aungminnkhant94/rollostake" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener">GitHub</a>
             </div>
           </div>
-          <p class="project-category">Applied Data Science &amp; Statistical Modeling</p>
-          <p>End-to-end match outcome forecasting pipeline combining Dixon-Coles goal models (plus PyTorch and shot-based expected-goals challenger variants) with 14 documented context adjustments (form, schedule strength, injuries, rest, and fatigue).</p>
+          <p class="project-category">Linux Systems &amp; Infrastructure · Open Source (MIT)</p>
+          <p>Lightweight utility built for shared lab GPU server users to check when GPUs are actually free to use rather than occupied by idle containers still holding memory.</p>
           <ul class="project-points">
-            <li><strong>Real dataset:</strong> SQLite store with 14,630 matches, 25,203 odds records, 3,010 squad players, 436 team-news entries, 650 predictions, and 178 settled outcomes across 17 named competitions.</li>
-            <li><strong>Evaluation:</strong> Separates forecasting, review, publication, and settlement; shadow-tests newer models before promotion, with automated tests and a static HTML dashboard.</li>
+            <li><strong>How it works:</strong> Uses only the Python standard library to query Nvidia GPU status and map running Linux processes to Docker containers without Docker socket access, flagging failed or missing checks separately instead of counting them as free.</li>
+            <li><strong>Output &amp; setup:</strong> Produces standalone HTML availability summaries with pseudonymized container aliases, paired with loopback-only Prometheus and DCGM deployment configs.</li>
           </ul>
-          <p class="stack-line"><span>Python</span><span>NumPy</span><span>SciPy</span><span>PyTorch</span><span>SQLite</span><span>Beautiful Soup</span><span>Playwright</span></p>
+          <p class="stack-line"><span>Python</span><span>Linux</span><span>Docker</span><span>NVIDIA GPUs</span><span>systemd</span><span>Prometheus</span></p>
         </article>
-
-        <article class="project-card">
-          <div class="project-head">
-            <h3>3D PSMA PET/CT Tumour Segmentation (nnU-Net v2)</h3>
-            <div class="project-links">
-              <a href="https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-          <p class="project-category">Deep Learning &amp; Medical Imaging · Top-5 Best Paper Award (B.Sc. Thesis)</p>
-          <p>Compared six 3D segmentation methods (classical thresholding, whole-body 3D nnU-Net v2, ROI cropping, PET-only, and residual-encoder) across five-fold cross-validation on NVIDIA A100 80GB and RTX A6000 GPUs (supervised by Prof. Greta Seng Peng Mok).</p>
-          <ul class="project-points">
-            <li><strong>Results:</strong> Transfer learning from 369 public AutoPET cases to a private held-out clinical test set added +0.23 mean Dice over zero-shot (0.6419 five-fold ensemble; 0.6218 public external test).</li>
-            <li><strong>Data integrity:</strong> Patient-grouped splits to prevent crop leakage, fixed CT/PET channel swap, coordinate-safe ROI cropping, and documented best/worst cases in ITK-SNAP.</li>
-          </ul>
-          <p class="stack-line"><span>Python</span><span>PyTorch</span><span>nnU-Net v2</span><span>SimpleITK</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Docker</span></p>
-        </article>
-
-        <article class="project-card">
-          <div class="project-head">
-            <h3>Falling Births &amp; Macao’s Schools (2010–2025)</h3>
-            <div class="project-links">
-              <a href="https://github.com/aungminnkhant94/cisc7204-team05-macao-education" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-          <p class="project-category">Data Analysis &amp; Visualization · M.Sc. Team Project (CISC7204)</p>
-          <p>Reproducible analysis of official Macao government data measuring how declining births propagate through pre-primary, primary, and secondary enrolment alongside class size, teacher counts, and public expenditure.</p>
-          <ul class="project-points">
-            <li><strong>Finding:</strong> Pre-primary enrolment fell 28.6% from its 2019/20 peak (19,265 to 13,756 in 2025/26) while secondary enrolment kept rising; includes cohort projections against baselines, data dictionary, and 7 figures.</li>
-          </ul>
-          <p class="stack-line"><span>Python</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>Jupyter</span></p>
-        </article>
-      </div>
-
-      <div class="additional-box">
-        <h3>Additional Work &amp; Coursework</h3>
-        <ul>
-          <li><strong><a href="https://github.com/aungminnkhant94/gpu-ledger" target="_blank" rel="noopener">gpu-ledger</a>:</strong> Supporting Python standard-library monitor for Linux container GPU memory allocation without Docker socket access, with loopback-only Prometheus/DCGM configs.</li>
-          <li><strong>M.Sc. Sem 1 Highlights (UM, 2026):</strong> CISC7201 Project 01 Rank 3 / 291; CISC7201 Mini Project 3 score 100 on graded EvalAI hidden test; CISC7026 Assignment 5 Rank #1 (0.000175 MSE).</li>
-        </ul>
       </div>
     </section>
 

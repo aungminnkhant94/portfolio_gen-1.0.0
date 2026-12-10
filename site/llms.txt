@@ -10,11 +10,9 @@
 - LinkedIn: https://www.linkedin.com/in/aungminnkhant94/
 
 ## Selected Projects
-- **Forger** (https://github.com/aungminnkhant94/Forger): Open-source AI agent knowledge and bookmark pipeline (Python, SQLite, Next.js, TypeScript, Playwright). Zero-API-key agent mode plus optional LLM API scoring and Telegram integration. Handles articles, X posts, Hacker News, WeChat, and journal paper metadata (Nature, ACS, Cell, bioRxiv), with full-text search, weekly digests, and a Next.js dashboard.
-- **RolloStake** (https://github.com/aungminnkhant94/rollostake): End-to-end football outcome forecasting and probability modeling system using Dixon-Coles goal models (including PyTorch and shot-based expected-goals challenger variants) and 14 documented context adjustment layers. SQLite store with 14,630 matches, 25,203 odds records, 3,010 squad players, 436 team-news entries, 650 predictions, and 178 settled results across 17 named competitions, with automated tests and a static HTML dashboard.
-- **3D PSMA PET/CT Tumour Segmentation (nnU-Net v2)** (https://github.com/aungminnkhant94/psma-pet-ct-segmentation-nnunet): Top-5 Best-Paper undergraduate thesis supervised by Prof. Greta Seng Peng Mok. Benchmarked six 3D segmentation approaches with 5-fold cross-validation on NVIDIA A100 80GB and RTX A6000 GPUs. Transfer learning from 369 public AutoPET cases to a private held-out clinical dataset gained +0.23 mean Dice over zero-shot (0.6419 ensemble mean Dice; 0.6218 public external test).
-- **Falling Births & Macao's Schools (2010–2025)** (https://github.com/aungminnkhant94/cisc7204-team05-macao-education): Reproducible M.Sc. team analysis (CISC7204) of official Macao demographic and school datasets. Documented a 28.6% decline in pre-primary enrolment from 2019/20 to 2025/26 (19,265 to 13,756) with cohort lag diagnostics, projections against baselines, data dictionary, and 7 figures.
-- **gpu-ledger** (https://github.com/aungminnkhant94/gpu-ledger): Supporting lightweight Python stdlib Linux container-to-GPU memory allocation tracker with Prometheus/DCGM loopback deployment configs.
+- **RolloStake** (https://github.com/aungminnkhant94/rollostake): End-to-end football outcome forecasting and probability modeling system built and refined over time, combining Dixon-Coles goal models (including PyTorch and shot-based expected-goals variants) with 14 inspectable context adjustments. SQLite store with 14,630 matches, 25,203 odds records, 3,010 squad players, 436 team-news entries, 650 predictions, and 178 settled outcomes across 17 named competitions, with automated tests and a static HTML dashboard.
+- **Forger** (https://github.com/aungminnkhant94/Forger): Open-source release of a long-running personal AI agent knowledge and bookmarking pipeline (Python, SQLite, Next.js, TypeScript, Playwright). Zero-API-key agent mode plus optional LLM API scoring and Telegram bot integration. Handles articles, X posts, Hacker News, WeChat, and journal paper metadata (Nature, ACS, Cell, bioRxiv), with full-text search, weekly digests, and a Next.js dashboard.
+- **gpu-ledger** (https://github.com/aungminnkhant94/gpu-ledger): Lightweight Python standard-library utility built for shared lab GPU server users to check when GPUs are genuinely free versus holding idle container memory. Works without Docker socket access, flags failed or missing checks separately, generates standalone HTML availability summaries with pseudonymized aliases, and includes loopback-only Prometheus and DCGM deployment configs.
 
 ## Experience
 - **IT Support & Systems Administrator (Part-Time)** — Biomedical Imaging Lab (BIG Lab), University of Macau (Present): Linux multi-GPU server administration (NVIDIA A100 / RTX A6000), Dockerized ML training environments, lab IT and website support.
@@ -22,8 +20,8 @@
 - **Freelance Web Developer** — Independent (2019–2022): Designed and built responsive websites for 5+ client companies.
 
 ## Education
-- **M.Sc. in Data Science (AI Applications)** — University of Macau (2026–2028 expected). Completed Semester 1: CISC7201 Data Science Programming (Project 01 Rank 3/291; Mini Project 3 scored 100 on graded EvalAI hidden test), CISC7021 Applied NLP, CISC7204 Data Science & Visualization, CISC7019 Web Mining, CISC7026 Intro to Deep Learning (Assignment 5 Rank #1, 0.000175 MSE).
-- **B.Sc. in Electrical and Computer Engineering** — University of Macau (Graduated 2026). Top-5 Best-Paper Award among ECE undergraduates.
+- **M.Sc. in Data Science (AI Applications)** — University of Macau (2026–2028 expected). Completed Semester 1: Data Science Programming, Applied NLP, Data Science & Visualization, Web Mining, and Intro to Deep Learning.
+- **B.Sc. in Electrical and Computer Engineering** — University of Macau (Graduated 2026). Top-5 Best Paper Award among ECE undergraduates for 3D PSMA PET/CT tumour segmentation thesis (supervised by Prof. Greta Seng Peng Mok).
 
 ## Technical Skills
 - Languages: Python, SQL (SQLite), JavaScript, TypeScript, HTML, CSS, Bash
