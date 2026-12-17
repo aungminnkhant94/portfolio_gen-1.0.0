@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
   <title>Aung Minn Khant (Rollo) — Applied Data Science &amp; AI</title>
   <meta name="description" content="Aung Minn Khant (Rollo) — M.Sc. Data Science (AI Applications) student at the University of Macau. Portfolio featuring RolloStake (football outcome forecasting), Forger (AI agent knowledge pipeline), 3D PSMA PET/CT tumour segmentation (nnU-Net v2), gpu-ledger (shared lab GPU availability tracker), and Linux/Docker systems administration." />
   <link rel="canonical" href="https://aungminnkhant.netlify.app/" />
@@ -65,14 +66,19 @@
   </script>
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-subtle: #f7f8f7;
-      --text: #141917;
-      --text-secondary: #3f4944;
-      --text-muted: #616d67;
-      --border: #dfe4e1;
-      --accent: #244b3c;
-      --accent-hover: #1a382c;
+      color-scheme: dark;
+      --bg: #0b0f0e;
+      --bg-card: #111715;
+      --bg-subtle: #161f1c;
+      --text: #edf2ef;
+      --text-secondary: #b4c1ba;
+      --text-muted: #82928a;
+      --border: #23302b;
+      --border-hover: #365247;
+      --accent: #34d399;
+      --accent-hover: #6ee7b7;
+      --btn-primary-bg: #1e6b50;
+      --btn-primary-hover: #278463;
       --radius: 8px;
       --max-w: 840px;
     }
@@ -90,7 +96,7 @@
     }
 
     a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
 
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
 
@@ -98,8 +104,8 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 15, 14, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -127,12 +133,13 @@
     nav a:hover { color: var(--accent); text-decoration: none; }
     .nav-cta {
       color: var(--accent);
-      border: 1px solid var(--accent);
+      border: 1px solid rgba(52, 211, 153, 0.55);
       padding: 4px 10px;
       border-radius: 6px;
       font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .nav-cta:hover { background: var(--accent); color: #ffffff; }
+    .nav-cta:hover { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: #ffffff; }
 
     .hero { padding: 34px 0 24px; border-bottom: 1px solid var(--border); }
     .role-line { font-size: 12.5px; font-weight: 600; color: var(--accent); letter-spacing: 0.015em; margin: 0 0 6px; }
@@ -148,12 +155,13 @@
       font-size: 13px;
       font-weight: 600;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--bg-card);
       color: var(--text);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
     .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+    .btn-primary { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: #ffffff; }
+    .btn-primary:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); color: #ffffff; }
 
     .facts {
       display: grid;
@@ -182,8 +190,10 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 16px;
-      background: var(--bg);
+      background: var(--bg-card);
+      transition: border-color 0.15s ease;
     }
+    .project-card:hover { border-color: var(--border-hover); }
     .project-head {
       display: flex;
       justify-content: space-between;
@@ -274,7 +284,18 @@
     }
 
     @media print {
-      .site-header { position: static; border-bottom: 1px solid #ccc; }
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --bg-card: #ffffff;
+        --bg-subtle: #f7f8f7;
+        --text: #141917;
+        --text-secondary: #3f4944;
+        --text-muted: #616d67;
+        --border: #d1d5db;
+        --accent: #244b3c;
+      }
+      .site-header { position: static; background: #fff; border-bottom: 1px solid #ccc; }
       nav, .actions { display: none; }
       .hero { padding: 10px 0 12px; }
       section.block { padding: 14px 0; }
