@@ -336,18 +336,19 @@
       <div class="project-list">
         <article class="project-card">
           <div class="project-head">
-            <h3>RolloStake — Football Outcome Forecasting &amp; Probability System</h3>
+            <h3>RolloStake — Football Outcome Forecasting &amp; Probability Calibration</h3>
             <div class="project-links">
-              <a href="https://github.com/aungminnkhant94/rollostake" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://github.com/aungminnkhant94/Football-Prediction-" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://aungminnkhant94.github.io/Football-Prediction-/" target="_blank" rel="noopener">Live Report</a>
             </div>
           </div>
           <p class="project-category">Applied Data Science &amp; Statistical Modeling</p>
-          <p>End-to-end match outcome forecasting pipeline built and refined over time, combining Dixon-Coles goal models (including PyTorch and shot-based expected-goals variants) with 14 inspectable context adjustments for form, schedule strength, injuries, rest days, and fatigue.</p>
+          <p>Leak-free probabilistic forecasting system combining regularized Dixon-Coles goal models with a 7-seed Symmetric Residual PyTorch neural network trained on NVIDIA A100 80GB across 62,775 matches and 490,268 verified starting-lineup records.</p>
           <ul class="project-points">
-            <li><strong>Real dataset:</strong> SQLite store with 14,630 matches, 25,203 odds records, 3,010 squad players, 436 team-news entries, 650 predictions, and 178 settled outcomes across 17 named competitions.</li>
-            <li><strong>Workflow &amp; evaluation:</strong> Separates forecasting, review, publication, and settlement; shadow-tests newer models before promotion, with automated tests and a static HTML dashboard.</li>
+            <li><strong>Zero-leakage evaluation:</strong> Audited 10 domain heuristics out-of-sample (removing 8 that degraded calibration) with runtime-enforced pre-lineup (T-48h) vs. kickoff-hour (T-1h) feature contracts.</li>
+            <li><strong>Sealed blind-test results:</strong> Closed 68.7%–72.4% of the 1X2 gap and 67.8%–75.2% of the Over/Under 2.5 gap to sharp closing benchmarks across 2,457 unseen matches (2025–2027), backed by CI tests and an interactive visual report.</li>
           </ul>
-          <p class="stack-line"><span>Python</span><span>NumPy</span><span>SciPy</span><span>PyTorch</span><span>SQLite</span><span>Beautiful Soup</span><span>Playwright</span></p>
+          <p class="stack-line"><span>Python</span><span>PyTorch</span><span>NumPy</span><span>SciPy</span><span>SQLite</span><span>GitHub Actions</span><span>NVIDIA A100</span></p>
         </article>
 
         <article class="project-card">
