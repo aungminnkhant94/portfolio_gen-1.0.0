@@ -297,22 +297,78 @@
       min-width: 0;
       flex: 1 1 540px;
     }
-    .hero-portrait-frame {
+    .hero-portrait-btn {
       margin: 0;
-      width: 88px;
-      height: 88px;
-      border-radius: 6px;
+      padding: 0;
+      width: 140px;
+      height: 106px;
+      border-radius: 5px;
       border: 1px solid var(--border);
       overflow: hidden;
       flex-shrink: 0;
       background: #ffffff;
+      cursor: zoom-in;
+      display: block;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .hero-portrait-frame img {
+    .hero-portrait-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .hero-portrait-btn img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 35% 58%;
+      object-position: center center;
       display: block;
+    }
+    .portrait-lightbox {
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: min(92vw, 720px);
+      max-height: 92vh;
+      overflow: visible;
+    }
+    .portrait-lightbox::backdrop {
+      background: rgba(17, 17, 17, 0.78);
+      backdrop-filter: blur(4px);
+    }
+    .portrait-lightbox-inner {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 8px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+    }
+    .portrait-lightbox-inner img {
+      display: block;
+      max-width: min(88vw, 680px);
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      border-radius: 3px;
+    }
+    .portrait-lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: #111111;
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .portrait-lightbox-close:hover {
+      background: #2c2c2c;
     }
     .hero-identity {
       min-width: 0;
@@ -949,9 +1005,9 @@
         gap: 14px;
         flex: 1 1 100%;
       }
-      .hero-portrait-frame {
-        width: 72px;
-        height: 72px;
+      .hero-portrait-btn {
+        width: 108px;
+        height: 82px;
       }
       .monogram {
         width: 32px;
@@ -978,9 +1034,12 @@
         grid-template-columns: 1fr 240px;
         gap: 24px;
       }
-      .hero-portrait-frame {
-        width: 64px;
-        height: 64px;
+      .hero-portrait-btn {
+        width: 88px;
+        height: 67px;
+      }
+      .portrait-lightbox {
+        display: none;
       }
       .editorial-entry,
       .side-block {
@@ -1029,12 +1088,12 @@
 
       <div class="hero-row">
         <div class="hero-identity-wrap">
-          <figure class="hero-portrait-frame">
+          <button type="button" class="hero-portrait-btn" id="open-portrait" aria-label="View full portrait of Aung Minn Khant (Rollo)" title="Click to view full photo">
             <picture>
-              <source srcset="assets/img/rollo-portrait.webp" type="image/webp" />
-              <img src="assets/img/rollo-portrait.jpg" alt="Illustrated portrait of Aung Minn Khant (Rollo) outdoors with an alpaca" width="640" height="919" decoding="async" />
+              <source srcset="assets/img/rollo-avatar.webp" type="image/webp" />
+              <img src="assets/img/rollo-avatar.jpg" alt="Illustrated portrait of Aung Minn Khant (Rollo) outdoors with an alpaca" width="560" height="424" decoding="async" />
             </picture>
-          </figure>
+          </button>
           <div class="hero-identity">
             <h1>Aung Minn Khant <span class="preferred">(Rollo)</span></h1>
             <p class="hero-subtitle">M.Sc. Data Science (AI Applications) | AI/ML &amp; Systems Infrastructure Engineer</p>
@@ -1424,5 +1483,36 @@
       </div>
     </div>
   </footer>
+  <dialog id="portrait-lightbox" class="portrait-lightbox" aria-label="Full portrait of Aung Minn Khant (Rollo)">
+    <div class="portrait-lightbox-inner">
+      <button type="button" class="portrait-lightbox-close" id="close-portrait" aria-label="Close photo">&times;</button>
+      <picture>
+        <source srcset="assets/img/rollo-portrait.webp" type="image/webp" />
+        <img src="assets/img/rollo-portrait.jpg" alt="Full illustrated portrait of Aung Minn Khant (Rollo) outdoors with an alpaca" width="1047" height="1503" loading="lazy" decoding="async" />
+      </picture>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("open-portrait");
+      var dialog = document.getElementById("portrait-lightbox");
+      var closeBtn = document.getElementById("close-portrait");
+      if (!btn || !dialog) return;
+      btn.addEventListener("click", function () {
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        } else {
+          window.open("assets/img/rollo-portrait.jpg", "_blank", "noopener");
+        }
+      });
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () { dialog.close(); });
+      }
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+    })();
+  </script>
 </body>
 </html>
